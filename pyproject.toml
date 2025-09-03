@@ -1,0 +1,89 @@
+[tool.poetry]
+name = "fedmatch"
+version = "0.1.0"
+description = "Federated learning framework with client-server architecture"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "models"}, {include = "modules"}, {include = "data"}, {include = "misc"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+absl-py = "^2.0.0"
+matplotlib = "^3.7.0"
+numpy = "^1.24.0"
+opencv-python = "^4.8.0"
+Pillow = "^10.0.0"
+requests = "^2.31.0"
+scipy = "^1.11.0"
+torch = "^2.0.0"
+torchvision = "^0.15.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.1"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=models",
+    "--cov=modules",
+    "--cov=data",
+    "--cov=misc",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow running tests"
+]
+
+[tool.coverage.run]
+source = ["models", "modules", "data", "misc"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__init__.py",
+    "*/conftest.py",
+    "*/setup.py",
+    "*/venv/*",
+    "*/.venv/*",
+    "*/third_party/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
